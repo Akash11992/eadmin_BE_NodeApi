@@ -1,0 +1,97 @@
+<html>
+  <body>
+    <div style="font-family: Arial, sans-serif">
+      <h2>Dear,</h2>
+      <h3 style="margin-top: 30px">Final journey Details</h3>
+      <table
+        border="1"
+        style="border-collapse: collapse; width: 100%; text-align: center"
+      >
+        <thead>
+          <tr style="background-color: #dc3545; color: white">
+            <th>S No</th>
+            <th>Vendor Name</th>
+            <th>ReferenceID</th>
+            <th>BookedBy</th>
+            <th>DateOfJourney</th>
+            <th>From Place</th>
+            <th>To Place</th>
+            <th>Flight Name</th>
+            <th>Journey Class</th>
+            <th>Amount</th>
+            <th>Document File</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${finalHodBookingData .map( (item, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td>
+              ${item.TRVD_VENDOR_ID == 1 ? "ITH" : item.TRVD_VENDOR_ID == 2 ?
+              "Frovol" : "" || ""}
+            </td>
+            <td>${item.TRVD_REFERENCE_ID || ""}</td>
+            <td>${item.booked_by || ""}</td>
+            <td>
+              ${item.TRVD_DATE_OF_JOURNEY ? item.TRVD_DATE_OF_JOURNEY.split("
+              ")[0] : ""}
+            </td>
+            <td>${item.TRVD_FROM_LOCATION || ""}</td>
+            <td>${item.TRVD_TO_LOCATION || ""}</td>
+            <td>${flightNameMap[item?.TRVD_FLIGHT_NAME] || ""}</td>
+            <td>${journeyClassDataOption[item.TRVD_JOURNEY_CLASS] || ""}</td>
+            <td>${item.TRVD_TOTAL_AMOUNT || ""}</td>
+            <td>${item.TRVD_DOCUMENT_FILE || ""}</td>
+            <td>${item.TRVD_REMARKS || ""}</td>
+          </tr>
+          ` ) .join('')}
+        </tbody>
+      </table>
+
+      <!-- Approval and Rejection Links -->
+      <div style="margin-top: 20px">
+        <!-- Approve link -->
+        <a
+          href="https://adminambituatapi.cylsysuat.com/api/final_hod_approval/${reference_id}/ACCEPT/remarks/${savedUserData?.data?.userId}"
+          style="
+            margin-left: 10px;
+            padding: 5px 10px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Approve
+        </a>
+
+        <!-- Reject link -->
+        <a
+          href="https://adminambituatapi.cylsysuat.com/api/final_hod_approval/${reference_id}/REJECT/remarks/${savedUserData?.data?.userId}"
+          style="
+            margin-left: 10px;
+            padding: 5px 10px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Reject
+        </a>
+      </div>
+      <!-- Signature Section -->
+      <div style="margin-top: 40px; font-size: 14px; color: #555">
+        <p>Best regards,</p>
+        <p>Admin Team</p>
+      </div>
+
+      <div style="margin-top: 20px; font-size: 12px; color: #888">
+        <p><i>This is a system-generated mail.</i></p>
+      </div>
+    </div>
+  </body>
+</html>
